@@ -33,3 +33,32 @@ logging:
   level:
     com.adelmonsouza.day17: DEBUG
     org.springframework.web: INFO
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      example:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true
+        waitDurationInOpenState: 5s
+        failureRateThreshold: 50
+  retry:
+    instances:
+      example:
+        maxAttempts: 3
+        waitDuration: 500
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+  timelimiter:
+    instances:
+      example:
+        timeoutDuration: 1s
+  ratelimiter:
+    instances:
+      example:
+        limitForPeriod: 10
+        limitRefreshPeriod: 1s
+        timeoutDuration: 0
